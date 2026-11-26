@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#f3f5f9">
+
+    <title>Sudoku</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body data-theme="claro">
+
+<main class="app">
+
+    <header class="topbar">
+        <div>
+            <span class="eyebrow">PASATIEMPO</span>
+            <h1>Sudoku</h1>
+        </div>
+
+        <button id="settingsBtn" class="icon-btn">
+            ⚙
+        </button>
+    </header>
+
+    <!-- MENÚ PRINCIPAL -->
+
+    <section id="homeScreen" class="screen">
+
+        <div class="hero">
+            <div class="hero-mark">9×9</div>
+
+            <h2>Un momento para pensar.</h2>
+            <p>Resuelve cada tablero a tu ritmo.</p>
+        </div>
+
+        <div class="home-actions">
+
+            <button id="continueBtn"
+                    class="btn primary hidden">
+                Continuar partida
+            </button>
+
+            <button id="newGameBtn"
+                    class="btn primary">
+                Nueva partida
+            </button>
+
+            <button id="statsBtn"
+                    class="btn secondary">
+                Estadísticas
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- JUEGO -->
+
+    <section id="gameScreen" class="screen hidden">
+
+        <div class="game-meta">
+
+            <label>
+                Dificultad
+
+                <select id="levelSelect">
+                    <option value="muy-facil">Muy fácil</option>
+                    <option value="facil">Fácil</option>
+                    <option value="medio">Medio</option>
+                    <option value="dificil">Difícil</option>
+                    <option value="experto">Experto</option>
+                </select>
+            </label>
+
+            <div class="timer-wrap">
+                <span>Tiempo</span>
+                <strong id="timer">00:00</strong>
+            </div>
+
+            <button id="pauseBtn" class="small-btn">
+                Pausar
+            </button>
+
+        </div>
+
+        <div class="board-wrap">
+            <div id="board"
+                 class="board"
+                 role="grid"
+                 aria-label="Tablero de Sudoku">
+            </div>
+        </div>
+
+        <!-- TECLADO NUMÉRICO -->
+
+        <div id="numberPad" class="number-pad">
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+
+        </div>
+
+        <!-- HERRAMIENTAS -->
+
+        <div class="tool-row">
+
+            <button id="notesBtn" class="tool-btn">
+                ✎ Notas
+            </button>
+
+            <button id="eraseBtn" class="tool-btn">
+                ⌫ Borrar
+            </button>
+
+            <button id="undoBtn" class="tool-btn">
+                ↶ Deshacer
+            </button>
+
+            <button id="hintBtn" class="tool-btn">
+                ✦ Pista
+            </button>
+
+        </div>
+
+        <div class="tool-row secondary-tools">
+
+            <button id="checkBtn" class="text-btn">
+                Comprobar errores
+            </button>
+
+            <button id="autoNotesBtn" class="text-btn">
+                Candidatos automáticos
+            </button>
+
+            <button id="restartBtn" class="text-btn">
+                Reiniciar
+            </button>
+
+            <button id="homeBtn" class="text-btn">
+                Menú
+            </button>
+
+        </div>
+
+        <div id="message" class="message"></div>
+
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+
+    <section id="statsScreen" class="screen hidden">
+
+        <div class="section-heading">
+            <button id="statsBack" class="back-btn">←</button>
+            <h2>Estadísticas</h2>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Partidas completadas</span>
+                <strong id="statPlayed">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Victorias</span>
+                <strong id="statWon">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Mejor tiempo</span>
+                <strong id="statBest">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Pistas utilizadas</span>
+                <strong id="statHints">0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONFIGURACIÓN -->
+
+    <section id="settingsScreen" class="screen hidden">
+
+        <div class="section-heading">
+            <button id="settingsBack" class="back-btn">←</button>
+            <h2>Configuración</h2>
+        </div>
+
+        <div class="setting-group">
+
+            <h3>Aspecto</h3>
+
+            <label>
+                Tema
+
+                <select id="themeSelect">
+                    <option value="claro">Claro</option>
+                    <option value="oscuro">Oscuro</option>
+                    <option value="azul">Azul</option>
+                    <option value="verde">Verde</option>
+                </select>
+            </label>
+
+            <label>
+                Resaltar fila, columna y bloque
+                <input type="checkbox"
+                       id="highlightToggle"
+                       checked>
+            </label>
+
+            <label>
+                Resaltar números iguales
+                <input type="checkbox"
+                       id="sameToggle"
+                       checked>
+            </label>
+
+        </div>
+
+        <div class="setting-group">
+
+            <h3>Forma de jugar</h3>
+
+            <select id="modeSelect">
+                <option value="normal">Normal</option>
+                <option value="sin-errores">Sin mostrar errores</option>
+                <option value="aprendizaje">Aprendizaje</option>
+            </select>
+
+        </div>
+
+
+        <div class="setting-group">
+            <label for="soundToggle">Efectos de sonido</label>
+            <input
+                type="checkbox"
+                id="soundToggle"
+                checked
+            >
+        </div>
+
+        <div class="setting-group">
+            <label for="soundVolume">Volumen</label>
+            <input
+                type="range"
+                id="soundVolume"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0.35"
+            >
+        </div>
+
+        <button id="settingsDone"
+                class="btn primary full">
+            Guardar configuración
+        </button>
+
+    </section>
+
+</main>
+
+<!-- VENTANA MODAL -->
+
+<div id="modal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalBody"></div>
+
+        <div id="modalActions"
+             class="modal-actions">
+        </div>
+
+    </div>
+
+</div>
+
+<script src="sudoku.js"></script>
+
+</body>
+</html>
